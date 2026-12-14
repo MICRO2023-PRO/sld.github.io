@@ -1,0 +1,6 @@
+/config/local.php
+/public/uploads/*
+!/public/uploads/.htaccess
+/tests/__pycache__/
+*.log
+/storage/

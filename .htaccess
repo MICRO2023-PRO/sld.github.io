@@ -1,0 +1,9 @@
+# Local XAMPP installation under htdocs. Only public files are routable.
+Options -Indexes -MultiViews
+Require local
+RewriteEngine On
+# Render the root HTML template through PHP for live inventory and sessions.
+RewriteRule ^(?:index\.(?:html|php))?$ public/index.php [END]
+RewriteRule ^(assets|uploads)/(.+)$ public/$1/$2 [END]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^ - [F,L]

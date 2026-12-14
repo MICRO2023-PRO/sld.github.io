@@ -1,0 +1,29 @@
+.auth {
+  max-width: 445px;
+  margin: 34px auto;
+  padding: 28px;
+  width: 92%;
+}
+.auth .brand,
+.receipt .brand {
+  margin: 0 auto 20px;
+}
+.auth h1 {
+  font-size: 30px;
+}
+.auth form a,
+.auth summary,
+summary {
+  color: var(--gold-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth form {
+  margin-top: 16px;
+}
+@media (max-width: 600px) {
+  .auth {
+    padding: 22px;
+    margin-block: 28px;
+  }
+}

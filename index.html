@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Seventy Five Inn</title>
+        <link rel="icon" href="public/assets/seventy-five-mark.svg">
+        <link rel="stylesheet" href="public/assets/style.css">
+        <link rel="stylesheet" href="public/assets/account.css">
+        <link rel="stylesheet" href="public/assets/booking.css">
+        <!-- portal-styles -->
+        <link rel="stylesheet" href="public/assets/dropdowns.css">
+        <link rel="stylesheet" href="public/assets/dates.css">
+        <link rel="stylesheet" href="public/assets/interactions.css">
+        <link rel="stylesheet" href="public/assets/alerts.css">
+        <link rel="stylesheet" media="screen" href="public/assets/glass.css">
+        <link rel="stylesheet" media="screen" href="public/assets/navigation.css">
+        <link rel="stylesheet" href="public/assets/kornerstone.css">
+        <link rel="stylesheet" href="public/assets/amenities.css">
+        <!-- about-styles -->
+        <!-- rooms-styles -->
+
+        <script defer src="public/assets/navigation.js"></script>
+        <script defer src="public/assets/lucide.min.js"></script>
+        <script defer src="public/assets/app.js"></script>
+        <script defer src="public/assets/dropdowns.js"></script>
+        <script defer src="public/assets/dates.js"></script>
+        <script defer src="public/assets/filters.js"></script>
+        <!-- home-scripts -->
+        <script defer src="public/assets/kornerstone.js"></script>
+    </head>
+    <body>
+        <!-- header -->
+        <!-- page -->
+        <main>
+            <section class="hero">
+                <div class="wrap">
+                    <div class="hero-pane">
+                        <h1>Stay Near<br>Manila Airport</h1>
+                        <p>
+                            A welcoming stay in Parañaque near NAIA Terminals 1 and 2.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="wrap overlap">
+                <!-- search-bar -->
+            </div>
+
+            <section class="wrap featured">
+                <div class="spread">
+                    <h2>Featured Rooms</h2>
+                    <a class="link" data-filter-link href="?p=rooms">
+                        View All Rooms
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="cards" data-filter-results aria-live="polite">
+                    <!-- featured-rooms -->
+                </div>
+            </section>
+
+            <section class="amenities" id="amenities" aria-labelledby="amenities-title" data-amenities-carousel>
+                <div class="amenity-content">
+                    <div class="spread">
+                        <h2 id="amenities-title">Hotel Amenities</h2>
+                        <div class="amenity-controls" data-amenities-controls hidden>
+                            <button class="light" type="button" data-amenities-previous
+                                aria-label="Previous amenity" aria-controls="amenities-track">
+                                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <span data-amenities-range aria-live="polite" aria-atomic="true"></span>
+                            <button class="light" type="button" data-amenities-next
+                                aria-label="Next amenity" aria-controls="amenities-track">
+                                <i data-lucide="chevron-right" aria-hidden="true"></i>
+                            </button>
+                            <button class="light" type="button" data-amenities-rotation
+                                aria-label="Pause automatic rotation" aria-controls="amenities-track">
+                                <i data-lucide="pause" aria-hidden="true"></i>
+                                <i data-lucide="play" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="amenity-window">
+                    <ul class="amenity-track" id="amenities-track" tabindex="0" aria-label="Hotel amenities">
+                        <li class="amenity-card">
+                            <i data-lucide="trees" aria-hidden="true"></i>
+                            <h3>Rooftop Seating</h3>
+                            <p>Take a seat outdoors on the rooftop.</p>
+                        </li>
+                        <li class="amenity-card">
+                            <i data-lucide="armchair" aria-hidden="true"></i>
+                            <h3>Lobby Seating</h3>
+                            <p>Relax in the lobby while you wait.</p>
+                        </li>
+                        <li class="amenity-card">
+                            <i data-lucide="party-popper" aria-hidden="true"></i>
+                            <h3>Event Venue Rental</h3>
+                            <p>Ask about the indoor venue for celebrations and gatherings.</p>
+                            <a href="?p=about#about-contact-title">Enquire about the venue</a>
+                        </li>
+                        <li class="amenity-card">
+                            <i data-lucide="utensils" aria-hidden="true"></i>
+                            <h3>Kornerstone Dining</h3>
+                            <p>Browse meals, snacks, and coffee from the fifth-floor restaurant.</p>
+                            <a href="?p=kornerstone">View the menu</a>
+                        </li>
+                        <li class="amenity-card">
+                            <i data-lucide="bell-ring" aria-hidden="true"></i>
+                            <h3>In-Room Dining Requests</h3>
+                            <p>Order online and request delivery to your room.</p>
+                            <a href="?p=kornerstone#kornerstone-order-title">Build your order</a>
+                        </li>
+                        <li class="amenity-card">
+                            <i data-lucide="clock" aria-hidden="true"></i>
+                            <h3>Open 24 Hours</h3>
+                            <p>Contact the hotel about your arrival time.</p>
+                            <a href="?p=about#about-contact-title">Contact the hotel</a>
+                        </li>
+                    </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="wrap section" id="offers">
+                <h2>Special Offers</h2>
+                <div class="pair">
+                    <!-- offers -->
+                </div>
+            </section>
+
+        </main>
+        <!-- page -->
+    </body>
+</html>

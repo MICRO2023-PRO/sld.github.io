@@ -1,0 +1,419 @@
+.kornerstone-heading {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  gap: clamp(18px, 3vw, 42px);
+  padding: 16px clamp(20px, 3.4vw, 50px);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, var(--navy-deep) 20%, #142337f2 42%, #142337ad 61%, #14233722),
+    var(--navy) url(images/hotel-dining.webp) right 56% / 65% auto no-repeat;
+  color: var(--on-navy);
+}
+.kornerstone-logo {
+  width: clamp(150px, 17vw, 228px);
+  height: auto;
+  flex: none;
+  filter: invert(1) sepia(.45) saturate(1.5);
+  mix-blend-mode: screen;
+}
+.kornerstone-heading-copy {
+  border-left: 1px solid #efd6a966;
+  padding: 10px 0 10px clamp(18px, 3vw, 42px);
+}
+.kornerstone-heading h1 {
+  margin-bottom: 12px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+}
+.kornerstone-heading p,
+.dining-toolbar a,
+.kornerstone-order h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kornerstone-heading p {
+  margin: 0;
+  color: var(--gold-light);
+}
+.dining-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.dining-toolbar a {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.dining-toolbar a:hover,
+.dining-toolbar a:focus-visible {
+  background: var(--pale);
+  border-color: var(--gold);
+}
+.dining-toolbar svg,
+.kornerstone-order h2 svg {
+  color: var(--gold-ink);
+}
+.dining-search {
+  position: relative;
+  width: min(100%, 340px);
+}
+.dining-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.dining-search input {
+  margin: 0;
+  padding-left: 44px;
+}
+.kornerstone [hidden],
+.dining-return {
+  display: none;
+}
+.kornerstone .kornerstone-category li[hidden] {
+  display: none;
+}
+.dining-no-results {
+  padding: 32px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--input-line);
+  border-radius: 12px;
+}
+.kornerstone-layout > .stack h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.kornerstone-layout > .stack h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.kornerstone-order.panel {
+  padding: clamp(16px, 1.7vw, 24px);
+  gap: 16px;
+  border-top: 4px solid var(--gold);
+}
+.kornerstone-order h2 {
+  font-size: 26px;
+  gap: 12px;
+}
+.kornerstone-order p {
+  font-size: 14px;
+}
+.kornerstone-order form > .pair {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.kornerstone-order .kornerstone-quantity {
+  max-width: 180px;
+}
+.kornerstone-order .choice {
+  margin-top: 6px;
+}
+.kornerstone-order .dining-estimate {
+  padding: 10px 14px;
+  background: var(--cream);
+  border-radius: 8px;
+  color: var(--navy);
+}
+.kornerstone-order form button[type="submit"] {
+  background: var(--navy);
+  color: var(--on-navy);
+  border-color: var(--navy);
+  min-height: 48px;
+}
+.kornerstone-order form button[type="submit"]:hover {
+  background: var(--navy-soft);
+}
+.kornerstone-order form button[type="submit"]::before {
+  display: none;
+}
+.kornerstone-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 30%, 370px);
+  align-items: start;
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: 26px;
+}
+.kornerstone-layout > .stack {
+  gap: 28px;
+}
+.kornerstone-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  container-type: inline-size;
+}
+.kornerstone-addons {
+  margin: -3px 0 15px;
+  color: var(--muted);
+}
+.dining-addons {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.dining-addons legend {
+  padding: 0 5px;
+  font-weight: 650;
+}
+.dining-addons label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+}
+.dining-addons b {
+  color: var(--gold-ink);
+}
+.dining-estimate {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dining-line-actions {
+  display: grid;
+  justify-items: end;
+  flex: none;
+}
+.dining-line-addon {
+  display: block;
+}
+.kornerstone-category.pad {
+  overflow: hidden;
+  padding: 0;
+}
+.kornerstone-category h3 {
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--navy);
+  font-size: 21px;
+}
+.kornerstone-category ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 16px;
+}
+/* Each category fills the menu width. Only its items share rows. */
+@container (min-width: 610px) {
+  .kornerstone-category ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    background: linear-gradient(var(--line), var(--line)) center / 1px calc(100% - 24px) no-repeat;
+  }
+  .kornerstone-category ul:not(:has(> li:not([hidden]) ~ li:not([hidden]))) {
+    grid-template-columns: 1fr;
+    background: none;
+  }
+}
+.kornerstone-item {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 10px;
+}
+.kornerstone-item > span:first-child {
+  font-size: 14px;
+  font-weight: 550;
+}
+.kornerstone-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--gold-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kornerstone-price span {
+  white-space: nowrap;
+}
+.kornerstone-price button {
+  white-space: nowrap;
+}
+.kornerstone-order :is(h2, p) {
+  margin: 0;
+}
+.kornerstone-quantity-field {
+  display: grid;
+  gap: 6px;
+}
+.kornerstone-quantity {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 4px;
+}
+.kornerstone-quantity button {
+  height: 44px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.kornerstone-quantity button[aria-disabled='true'] {
+  color: var(--muted);
+  background: var(--surface-muted);
+  border-color: var(--line);
+  box-shadow: none;
+  cursor: default;
+}
+.kornerstone-quantity input {
+  appearance: textfield;
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 4px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.kornerstone-quantity input::-webkit-inner-spin-button,
+.kornerstone-quantity input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.kornerstone-order [data-order-status]:empty {
+  display: none;
+}
+.kornerstone-category ul,
+.kornerstone-items {
+  margin: 0;
+  list-style: none;
+}
+.kornerstone-items {
+  padding: 0;
+}
+.kornerstone-category li,
+.kornerstone-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.kornerstone-category li {
+  border-bottom: 0;
+}
+.kornerstone-category li:not([hidden]) ~ li {
+  border-top: 1px solid var(--line);
+}
+@container (min-width: 610px) {
+  .kornerstone-category li:nth-child(2 of :not([hidden])) {
+    border-top: 0;
+  }
+}
+.kornerstone-category button {
+  min-height: 40px;
+  box-shadow: none;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.kornerstone-category button,
+.kornerstone-items button {
+  flex: none;
+}
+@media (min-width: 841px) {
+  .kornerstone-order {
+    position: sticky;
+    top: var(--sticky-top);
+    max-height: calc(100dvh - var(--sticky-top) - 16px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 840px) {
+  .kornerstone-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kornerstone-category li > button.light {
+  width: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  border-color: var(--line);
+}
+.kornerstone-category li > button.light:is(:hover, :focus-visible) {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.kornerstone-category li > button svg {
+  width: 17px;
+}
+@media (max-width: 840px) {
+  .dining-return {
+    display: inline-flex;
+    justify-self: start;
+    min-height: 40px;
+    color: var(--gold-ink);
+  }
+  .dining-search {
+    flex: 1 1 250px;
+  }
+}
+@media (max-width: 660px) {
+  .kornerstone-heading {
+    gap: 10px;
+    padding: 18px 12px;
+    background-image:
+      linear-gradient(90deg, var(--navy-deep) 24%, #142337dc 48%, #142337a8),
+      url(images/hotel-dining.webp);
+    background-size: cover;
+  }
+  .kornerstone-logo {
+    width: 32%;
+  }
+  .kornerstone-heading-copy {
+    padding: 4px 0 4px 12px;
+  }
+  .kornerstone-heading h1 {
+    font-size: clamp(23px, 6vw, 31px);
+    margin-bottom: 7px;
+  }
+  .kornerstone-heading p {
+    font-size: 12px;
+    color: var(--on-navy);
+  }
+  .kornerstone-heading p svg {
+    display: none;
+  }
+  .dining-toolbar .inline {
+    width: 100%;
+    gap: 6px;
+  }
+  .dining-toolbar a {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 6px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .dining-toolbar a svg {
+    width: 16px;
+  }
+  .dining-search {
+    width: 100%;
+  }
+  .kornerstone-layout {
+    margin-top: 18px;
+  }
+}

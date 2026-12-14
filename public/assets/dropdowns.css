@@ -1,0 +1,194 @@
+/* The original select remains the source of submitted form values. */
+select[hidden],
+.choice-list[hidden],
+.choice-list [hidden],
+.choice-error[hidden] {
+  display: none;
+}
+button.choice {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 11px 8px 14px;
+  margin: 0;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--input-line);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.inline > button.choice {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+.listing .inline > button.choice {
+  width: 14em;
+}
+.choice-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.choice-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 7px;
+  color: var(--gold-ink);
+  background: var(--pale);
+}
+.choice-arrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.choice[aria-expanded='true'] .choice-arrow::before {
+  transform: translateY(2px) rotate(225deg);
+}
+.choice-arrow::before,
+.picker > svg:last-child {
+  transition: transform 0.18s ease;
+}
+.picker button.choice {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  outline: none;
+}
+.picker .choice:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.picker:has(.choice[aria-expanded='true']) > svg:last-child {
+  transform: rotate(180deg);
+  color: #8c632b;
+}
+button.choice:hover:enabled,
+.picker:has(.choice):hover {
+  border-color: var(--gold);
+}
+button.choice:focus-visible,
+button.choice[aria-expanded='true'],
+.picker:has(.choice):focus-within {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0 0 4px #c5a57224;
+}
+button.choice[aria-invalid='true'] {
+  border-color: #a53131;
+}
+.choice-placeholder .choice-value,
+.choice-group-label {
+  color: var(--muted);
+}
+.choice-error {
+  display: block;
+  color: #a53131;
+}
+.picker:has(.choice):focus-within {
+  z-index: 1;
+}
+.choice-list {
+  position: fixed;
+  z-index: 4;
+  margin: 0;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow:
+    0 10px 28px #14283f21,
+    0 2px 6px #14283f0a;
+  max-height: min(330px, 52dvh, var(--picker-space, 100dvh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c8b493 #faf9f6;
+}
+.choice-group + .choice-group {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+.choice-group-label {
+  padding: 7px 12px 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.choice-list [role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 6px;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 450;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.choice-list [role='option']:not([aria-disabled='true']):is(:hover, .highlight) {
+  background: var(--surface-muted);
+}
+.choice-list [aria-selected='true'] {
+  background: var(--pale);
+  font-weight: 650;
+}
+.choice-list [aria-selected='true']:after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  flex: none;
+  margin-right: 4px;
+  border: solid #947034;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.choice-list [aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (max-width: 1160px) {
+  .picker button.choice {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .picker button.choice {
+    font-size: 15px;
+  }
+}
+@media print {
+  .choice-list {
+    display: none;
+  }
+}

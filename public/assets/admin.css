@@ -1,0 +1,63 @@
+.filters {
+  align-items: end;
+}
+.filters label:not(.check) {
+  flex: 1;
+  min-width: 138px;
+}
+.filters .check {
+  padding: 12px 0;
+}
+.filters label select {
+  width: 100%;
+  margin-top: 6px;
+}
+.portal .cover {
+  width: 100%;
+  height: 135px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.portal button.danger {
+  background: #ab362d;
+  color: white;
+  border-color: #a7372f;
+}
+.calendar th:first-child {
+  position: sticky;
+  left: 0;
+  background: #f7f6f2;
+}
+.chart > div {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+progress {
+  height: 15px;
+  width: 100%;
+  accent-color: #b6965e;
+}
+.chart:nth-child(2) progress {
+  accent-color: #14283f;
+}
+.portal form.inline > input[type='date'] {
+  width: auto;
+}
+.portal .side a.active {
+  text-decoration: none;
+}
+@media (max-width: 740px) {
+  .filters label:not(.check) {
+    flex-basis: 100%;
+  }
+  .portal .spread {
+    gap: 10px;
+  }
+  .portal .inline select {
+    max-width: 100%;
+  }
+}

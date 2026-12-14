@@ -1,0 +1,348 @@
+/* Gold accents are triggered by interaction, with no idle animation. */
+:root {
+  --settle: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.listing [hidden] {
+  display: none;
+}
+nav a,
+footer a,
+.link,
+.side a {
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--settle);
+}
+nav a:is(.current, :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.side a {
+  position: relative;
+}
+.portal .side a:hover,
+.portal .btn:hover {
+  text-decoration: none;
+}
+.side a::before {
+  content: '';
+  position: absolute;
+  inset: 20% auto 20% 0;
+  width: 3px;
+  border-radius: 3px;
+  background: #a57a3c;
+  transform: scaleY(0);
+  transition: transform 0.22s var(--settle);
+}
+.side a:is(:hover, :focus-visible, .active)::before {
+  transform: scaleY(1);
+}
+.side a svg,
+.link svg,
+.square svg,
+[data-lucide='arrow-right'],
+.picker > svg:first-child {
+  transition:
+    transform 0.28s var(--settle),
+    color 0.2s;
+}
+:is(.link, .btn, button, .side a):is(:hover, :focus-visible)
+  :is([data-lucide='arrow-right'], .side svg) {
+  transform: translateX(4px);
+}
+
+/* Keep picker buttons, plain controls, and destructive actions independent. */
+:is(.btn, button:enabled:not(.plain, .choice, .date-panel *)) {
+  transition:
+    box-shadow 0.24s,
+    transform 0.22s var(--settle),
+    color 0.18s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+:is(.btn, button:enabled):not(.plain, .choice, .light, .outline, .danger, .date-panel *) {
+  position: relative;
+  color: var(--navy);
+  border-color: var(--gold);
+  background: linear-gradient(115deg, var(--gold-light), var(--gold));
+}
+:is(.btn, button:enabled):not(.plain, .choice, .light, .outline, .danger, .date-panel *):is(
+    :hover,
+    :focus-visible
+  ) {
+  background: var(--navy);
+  color: #fff;
+  border-color: #c9a36b;
+  box-shadow: 0 5px 14px #14283f26;
+}
+.btn.light:is(:hover, :focus-visible),
+button.light:enabled:is(:hover, :focus-visible) {
+  background: var(--surface-muted);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.top .outline:is(:hover, :focus-visible) {
+  color: #ffdd9f;
+  background: #ffffff0f;
+  border-color: var(--gold);
+}
+.portal button.danger:enabled:hover {
+  background: #8c2c24;
+}
+.picker {
+  transition:
+    background-color 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.picker:has(.choice[aria-expanded='true']),
+.picker:hover {
+  background-color: #fdfaf5;
+}
+.picker:is(:hover, :focus-within, :has(.choice[aria-expanded='true'])) > svg:first-child {
+  color: #936628;
+}
+.picker button.choice:is(:focus-visible, [aria-expanded='true']) {
+  box-shadow: none;
+  outline: 0;
+}
+.picker:has(.choice[aria-expanded='true']) {
+  z-index: 1;
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0 0 4px #c5a57224;
+}
+.month button:enabled:is(:hover, :focus-visible) {
+  background: var(--navy);
+  color: white;
+}
+.choice-list [role='option'],
+.stay-option,
+#quote {
+  transition:
+    background-color 0.16s,
+    border-color 0.16s,
+    opacity 0.16s;
+}
+
+.roomcard {
+  transition:
+    box-shadow 0.32s,
+    border-color 0.25s,
+    transform 0.32s var(--settle);
+}
+.roomcard:is(:hover, :focus-visible) {
+  box-shadow: 0 14px 32px #14283f1c;
+  border-color: #d4bb93;
+  color: inherit;
+}
+.room-photo img,
+.listing-photo img,
+.gallery button img {
+  transition:
+    transform 0.6s var(--settle),
+    opacity 0.24s;
+}
+.square {
+  transition:
+    color 0.24s,
+    background-color 0.24s,
+    border-color 0.24s;
+}
+.roomcard:is(:hover, :focus-visible) .square {
+  color: #ffe0a7;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.roomcard:is(:hover, :focus-visible) .square svg {
+  transform: translateX(2px);
+}
+.gallery button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.gallery button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 3px var(--gold),
+    inset 0 0 0 5px white;
+}
+.gallery button:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--navy);
+}
+.gallery button[aria-pressed='false']:not(:hover, :focus-visible) img {
+  opacity: 0.82;
+}
+.listing-photo button,
+.saved-toggle {
+  transition:
+    transform 0.22s var(--settle),
+    color 0.18s,
+    background-color 0.18s,
+    box-shadow 0.2s;
+}
+.listing-photo button {
+  box-shadow: 0 2px 8px #15243824;
+}
+.listing-photo button:is(:hover, :focus-visible) {
+  background: white;
+  color: #ae3936;
+}
+.saved-toggle {
+  gap: 7px;
+  padding: 7px 12px;
+  font-size: 14px;
+  background: white;
+  border: 1px solid #dac9ad;
+  color: var(--navy);
+}
+.saved-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.saved-toggle span {
+  font-variant-numeric: tabular-nums;
+}
+.saved-toggle:is(:hover, :focus-visible) {
+  background: var(--pale);
+  color: #65471e;
+}
+.saved-toggle[aria-pressed='true'] {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+.saved-toggle[aria-pressed='true'] svg {
+  fill: #efd09b;
+  color: #efd09b;
+}
+
+@keyframes reveal-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@keyframes save-heart {
+  0% {
+    transform: scale(0.75);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes glint {
+  from {
+    background-position: 145% 0;
+  }
+  to {
+    background-position: -45% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .date-panel,
+  .choice-list,
+  #mainnav.open,
+  .toast {
+    animation: reveal-menu 0.18s var(--settle);
+  }
+  .listing-photo .just-saved svg {
+    animation: save-heart 0.36s var(--settle);
+  }
+  :is(.btn, button:enabled:not(.choice, .date-panel *), .roomcard):active {
+    transform: scale(0.975);
+    transition-duration: 0.08s;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.btn, button:enabled:not(.plain, .choice, .date-panel *)):hover:not(:active) {
+    transform: translateY(-2px);
+  }
+  .listing-photo button:hover:not(:active) {
+    transform: scale(1.08);
+  }
+  .roomcard:hover:not(:active) {
+    transform: translateY(-4px);
+  }
+  .roomcard:hover img,
+  .listing-photo a:hover img,
+  .gallery button:hover img {
+    transform: scale(1.045);
+  }
+  @supports (mask-composite: exclude) {
+    /* A narrow moving rim leaves labels and photographs unobscured. */
+    :is(.btn, button:enabled):not(
+        .plain,
+        .choice,
+        .light,
+        .outline,
+        .danger,
+        .date-panel *
+      ):hover::before,
+    .roomcard:hover::before {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      z-index: 1;
+      padding: 2px;
+      mask:
+        linear-gradient(white 0 0) content-box,
+        linear-gradient(white 0 0);
+      mask-composite: exclude;
+      background: linear-gradient(
+          110deg,
+          transparent 34%,
+          #efc584 45%,
+          #fff9d7 50%,
+          #efc584 55%,
+          transparent 66%
+        )
+        0 0/240% 100%;
+      animation: glint 0.85s ease-out both;
+    }
+    .roomcard:hover::before {
+      inset: 0;
+      animation: none;
+      background: radial-gradient(
+        160px at var(--edge-x, 50%) var(--edge-y, 0%),
+        #fff0bc,
+        #dba653 40%,
+        transparent
+      );
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  :is(.link, .btn, button, .side a, .roomcard)
+    :is([data-lucide='arrow-right'], .square svg, .side svg) {
+    transform: none !important;
+  }
+}
